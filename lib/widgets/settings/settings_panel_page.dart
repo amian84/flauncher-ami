@@ -99,22 +99,6 @@ class SettingsPanelPage extends StatelessWidget {
               Divider(),
               SwitchListTile(
                 contentPadding: EdgeInsets.symmetric(horizontal: 8),
-                value: settingsService.crashReportsEnabled,
-                onChanged: (value) => settingsService.setCrashReportsEnabled(value),
-                title: Text("Crash Reporting"),
-                dense: true,
-                subtitle: Text("Automatically send crash reports through Firebase Crashlytics."),
-              ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.symmetric(horizontal: 8),
-                value: settingsService.analyticsEnabled,
-                onChanged: (value) => settingsService.setAnalyticsEnabled(value),
-                title: Text("Analytics Reporting"),
-                dense: true,
-                subtitle: Text("Share analytics data through Firebase Analytics."),
-              ),
-              SwitchListTile(
-                contentPadding: EdgeInsets.symmetric(horizontal: 8),
                 value: settingsService.closeOtherAppsBeforeLaunch,
                 onChanged: (value) => settingsService.setCloseOtherAppsBeforeLaunch(value),
                 title: Text("Close other apps before launching"),

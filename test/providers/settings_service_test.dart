@@ -18,54 +18,17 @@
 
 import 'package:flauncher/providers/settings_service.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/mockito.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
-
-import '../mocks.mocks.dart';
 
 void main() {
   setUp(() {
     SharedPreferencesStorePlatform.instance = InMemorySharedPreferencesStore.empty();
   });
 
-  test("setCrashReportsEnabled", () async {
-    final sharedPreferences = await SharedPreferences.getInstance();
-    final firebaseCrashlytics = MockFirebaseCrashlytics();
-    final firebaseAnalytics = MockFirebaseAnalytics();
-    final firebaseRemoteConfig = MockFirebaseRemoteConfig();
-    final settingsService =
-        SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
-    await untilCalled(firebaseCrashlytics.setCrashlyticsCollectionEnabled(any));
-
-    await settingsService.setCrashReportsEnabled(true);
-
-    verify(firebaseCrashlytics.setCrashlyticsCollectionEnabled(false)).called(2);
-    expect(sharedPreferences.getBool("crash_reports_enabled"), isTrue);
-  });
-
-  test("setAnalyticsEnabled", () async {
-    final sharedPreferences = await SharedPreferences.getInstance();
-    final firebaseCrashlytics = MockFirebaseCrashlytics();
-    final firebaseAnalytics = MockFirebaseAnalytics();
-    final firebaseRemoteConfig = MockFirebaseRemoteConfig();
-    final settingsService =
-        SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
-    await untilCalled(firebaseCrashlytics.setCrashlyticsCollectionEnabled(any));
-
-    await settingsService.setAnalyticsEnabled(true);
-
-    verify(firebaseAnalytics.setAnalyticsCollectionEnabled(false)).called(2);
-    expect(sharedPreferences.getBool("analytics_enabled"), isTrue);
-  });
-
   test("setCloseOtherAppsBeforeLaunch", () async {
     final sharedPreferences = await SharedPreferences.getInstance();
-    final firebaseCrashlytics = MockFirebaseCrashlytics();
-    final firebaseAnalytics = MockFirebaseAnalytics();
-    final firebaseRemoteConfig = MockFirebaseRemoteConfig();
-    final settingsService =
-        SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
+    final settingsService = SettingsService(sharedPreferences);
 
     await settingsService.setCloseOtherAppsBeforeLaunch(false);
 
@@ -74,11 +37,7 @@ void main() {
 
   test("setUse24HourTimeFormat", () async {
     final sharedPreferences = await SharedPreferences.getInstance();
-    final firebaseCrashlytics = MockFirebaseCrashlytics();
-    final firebaseAnalytics = MockFirebaseAnalytics();
-    final firebaseRemoteConfig = MockFirebaseRemoteConfig();
-    final settingsService =
-        SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
+    final settingsService = SettingsService(sharedPreferences);
 
     await settingsService.setUse24HourTimeFormat(true);
 
@@ -87,11 +46,7 @@ void main() {
 
   test("setGradientUuid", () async {
     final sharedPreferences = await SharedPreferences.getInstance();
-    final firebaseCrashlytics = MockFirebaseCrashlytics();
-    final firebaseAnalytics = MockFirebaseAnalytics();
-    final firebaseRemoteConfig = MockFirebaseRemoteConfig();
-    final settingsService =
-        SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
+    final settingsService = SettingsService(sharedPreferences);
 
     await settingsService.setGradientUuid("4730aa2d-1a90-49a6-9942-ffe82f470e26");
 
@@ -101,11 +56,7 @@ void main() {
   group("setUnsplashAuthor", () {
     test("with value saves author info", () async {
       final sharedPreferences = await SharedPreferences.getInstance();
-      final firebaseCrashlytics = MockFirebaseCrashlytics();
-      final firebaseAnalytics = MockFirebaseAnalytics();
-      final firebaseRemoteConfig = MockFirebaseRemoteConfig();
-      final settingsService =
-          SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
+      final settingsService = SettingsService(sharedPreferences);
 
       await settingsService.setUnsplashAuthor("unsplash author");
 
@@ -115,11 +66,7 @@ void main() {
     test("without value erases author info", () async {
       final sharedPreferences = await SharedPreferences.getInstance();
       await sharedPreferences.setString("unsplash_author", "unsplash author");
-      final firebaseCrashlytics = MockFirebaseCrashlytics();
-      final firebaseAnalytics = MockFirebaseAnalytics();
-      final firebaseRemoteConfig = MockFirebaseRemoteConfig();
-      final settingsService =
-          SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
+      final settingsService = SettingsService(sharedPreferences);
 
       await settingsService.setUnsplashAuthor(null);
 
@@ -129,26 +76,15 @@ void main() {
 
   test("unsplashEnabled", () async {
     final sharedPreferences = await SharedPreferences.getInstance();
-    final firebaseCrashlytics = MockFirebaseCrashlytics();
-    final firebaseAnalytics = MockFirebaseAnalytics();
-    final firebaseRemoteConfig = MockFirebaseRemoteConfig();
-    when(firebaseRemoteConfig.getBool("unsplash_enabled")).thenReturn(true);
-    final settingsService =
-        SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
+    final settingsService = SettingsService(sharedPreferences);
 
-    final unsplashEnabled = settingsService.unsplashEnabled;
-
-    expect(unsplashEnabled, isTrue);
+    expect(settingsService.unsplashEnabled, isFalse);
   });
 
   test("unsplashAuthor", () async {
     final sharedPreferences = await SharedPreferences.getInstance();
     await sharedPreferences.setString("unsplash_author", "unsplash author");
-    final firebaseCrashlytics = MockFirebaseCrashlytics();
-    final firebaseAnalytics = MockFirebaseAnalytics();
-    final firebaseRemoteConfig = MockFirebaseRemoteConfig();
-    final settingsService =
-        SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
+    final settingsService = SettingsService(sharedPreferences);
 
     final unsplashAuthor = settingsService.unsplashAuthor;
 
@@ -159,11 +95,7 @@ void main() {
     test("without uuid from shared preferences", () async {
       final sharedPreferences = await SharedPreferences.getInstance();
       await sharedPreferences.clear();
-      final firebaseCrashlytics = MockFirebaseCrashlytics();
-      final firebaseAnalytics = MockFirebaseAnalytics();
-      final firebaseRemoteConfig = MockFirebaseRemoteConfig();
-      final settingsService =
-          SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
+      final settingsService = SettingsService(sharedPreferences);
 
       final gradientUuid = settingsService.gradientUuid;
 
@@ -173,12 +105,8 @@ void main() {
     test("with uuid from shared preferences", () async {
       final sharedPreferences = await SharedPreferences.getInstance();
       await sharedPreferences.clear();
-      final firebaseCrashlytics = MockFirebaseCrashlytics();
-      final firebaseAnalytics = MockFirebaseAnalytics();
-      final firebaseRemoteConfig = MockFirebaseRemoteConfig();
       sharedPreferences.setString("gradient_uuid", "4730aa2d-1a90-49a6-9942-ffe82f470e26");
-      final settingsService =
-          SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
+      final settingsService = SettingsService(sharedPreferences);
 
       final gradientUuid = settingsService.gradientUuid;
 
@@ -186,46 +114,11 @@ void main() {
     });
   });
 
-  group("getCrashReportsEnabled", () {
-    test("without value from shared preferences", () async {
-      final sharedPreferences = await SharedPreferences.getInstance();
-      await sharedPreferences.clear();
-      final firebaseCrashlytics = MockFirebaseCrashlytics();
-      final firebaseAnalytics = MockFirebaseAnalytics();
-      final firebaseRemoteConfig = MockFirebaseRemoteConfig();
-      final settingsService =
-          SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
-
-      final crashReportsEnabled = settingsService.crashReportsEnabled;
-
-      expect(crashReportsEnabled, isTrue);
-    });
-
-    test("with value from shared preferences", () async {
-      final sharedPreferences = await SharedPreferences.getInstance();
-      await sharedPreferences.clear();
-      final firebaseCrashlytics = MockFirebaseCrashlytics();
-      final firebaseAnalytics = MockFirebaseAnalytics();
-      final firebaseRemoteConfig = MockFirebaseRemoteConfig();
-      sharedPreferences.setBool("crash_reports_enabled", false);
-      final settingsService =
-          SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
-
-      final crashReportsEnabled = settingsService.crashReportsEnabled;
-
-      expect(crashReportsEnabled, isFalse);
-    });
-  });
-
   group("getCloseOtherAppsBeforeLaunch", () {
     test("without value from shared preferences", () async {
       final sharedPreferences = await SharedPreferences.getInstance();
       await sharedPreferences.clear();
-      final firebaseCrashlytics = MockFirebaseCrashlytics();
-      final firebaseAnalytics = MockFirebaseAnalytics();
-      final firebaseRemoteConfig = MockFirebaseRemoteConfig();
-      final settingsService =
-          SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
+      final settingsService = SettingsService(sharedPreferences);
 
       final closeOtherAppsBeforeLaunch = settingsService.closeOtherAppsBeforeLaunch;
 
@@ -235,12 +128,8 @@ void main() {
     test("with value from shared preferences", () async {
       final sharedPreferences = await SharedPreferences.getInstance();
       await sharedPreferences.clear();
-      final firebaseCrashlytics = MockFirebaseCrashlytics();
-      final firebaseAnalytics = MockFirebaseAnalytics();
-      final firebaseRemoteConfig = MockFirebaseRemoteConfig();
       sharedPreferences.setBool("close_other_apps_before_launch", false);
-      final settingsService =
-          SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
+      final settingsService = SettingsService(sharedPreferences);
 
       final closeOtherAppsBeforeLaunch = settingsService.closeOtherAppsBeforeLaunch;
 
@@ -252,11 +141,7 @@ void main() {
     test("without value from shared preferences", () async {
       final sharedPreferences = await SharedPreferences.getInstance();
       await sharedPreferences.clear();
-      final firebaseCrashlytics = MockFirebaseCrashlytics();
-      final firebaseAnalytics = MockFirebaseAnalytics();
-      final firebaseRemoteConfig = MockFirebaseRemoteConfig();
-      final settingsService =
-          SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
+      final settingsService = SettingsService(sharedPreferences);
 
       final use24HourTimeFormat = settingsService.use24HourTimeFormat;
 
@@ -266,12 +151,8 @@ void main() {
     test("with value from shared preferences", () async {
       final sharedPreferences = await SharedPreferences.getInstance();
       await sharedPreferences.clear();
-      final firebaseCrashlytics = MockFirebaseCrashlytics();
-      final firebaseAnalytics = MockFirebaseAnalytics();
-      final firebaseRemoteConfig = MockFirebaseRemoteConfig();
       sharedPreferences.setBool("use_24_hour_time_format", false);
-      final settingsService =
-          SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
+      final settingsService = SettingsService(sharedPreferences);
 
       final use24HourTimeFormat = settingsService.use24HourTimeFormat;
 
