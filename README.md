@@ -1,3 +1,11 @@
+# FLauncher Ami
+
+Personal fork of [FLauncher](https://gitlab.com/flauncher/flauncher) (GPL-3.0). The application id is `com.amian.flauncherami` and the label is "FLauncher Ami", so it can be installed next to upstream FLauncher (`me.efesser.flauncher`).
+
+When you open an app from a tile, FLauncher Ami stops other apps' background processes first, then opens the one you chose. That frees memory on low-RAM Android TV devices. The setting **Close other apps before launching** is on by default and can be turned off in Settings. The launcher itself, the app being opened, input methods, and core TV/system packages (Play services, WebView, Chromecast, the Xiaomi update service, MediaTek TV services) are left running. This uses `ActivityManager.killBackgroundProcesses`; it does not force-stop a foreground service, and an app can start itself again afterwards.
+
+Upstream FLauncher features stay: categories (create, reorder), moving and reordering apps, and wallpaper as an image or a solid color.
+
 # FLauncher
 FLauncher is an open-source alternative launcher for Android TV, built with [Flutter](https://flutter.dev).
 

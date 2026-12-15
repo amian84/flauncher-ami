@@ -43,10 +43,11 @@ class FLauncherAboutDialog extends StatelessWidget {
             style: textStyle,
             children: [
               TextSpan(
-                text: "FLauncher is an open-source alternative launcher for Android TV.\n"
-                    "Source code available at ",
+                text: "FLauncher Ami is a personal fork of FLauncher, an open-source launcher for Android TV. "
+                    "Opening an app can first stop other apps' background processes.\n"
+                    "Upstream source code available at ",
               ),
-              TextSpan(text: "https://gitlab.com/etiennf01/flauncher", style: underlined),
+              TextSpan(text: "https://gitlab.com/flauncher/flauncher", style: underlined),
               TextSpan(text: ".\n\n"),
               TextSpan(text: "Logo by Katie "),
               TextSpan(text: "@fureturoe", style: underlined),
