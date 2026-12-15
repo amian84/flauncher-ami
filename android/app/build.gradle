@@ -58,7 +58,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "me.efesser.flauncher"
+        applicationId "com.amian.flauncherami"
         minSdkVersion 21
         targetSdkVersion 33
         versionCode flutterVersionCode.toInteger()
@@ -83,7 +83,15 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.release
+            def uploadKeystore = file("upload-keystore.jks")
+            if (uploadKeystore.exists() && System.getenv("SIGNING_KEYSTORE_PASSWORD")) {
+                signingConfig signingConfigs.release
+            } else {
+                signingConfig signingConfigs.debug
+            }
+            firebaseCrashlytics {
+                mappingFileUploadEnabled System.getenv("CRASHLYTICS_MAPPING_UPLOAD") == "true"
+            }
         }
     }
 }
@@ -94,4 +102,5 @@ flutter {
 
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    testImplementation "junit:junit:4.13.2"
 }

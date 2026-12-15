@@ -28,6 +28,7 @@ const _crashReportsEnabledKey = "crash_reports_enabled";
 const _analyticsEnabledKey = "analytics_enabled";
 const _use24HourTimeFormatKey = "use_24_hour_time_format";
 const _appHighlightAnimationEnabledKey = "app_highlight_animation_enabled";
+const _closeOtherAppsBeforeLaunchKey = "close_other_apps_before_launch";
 const _gradientUuidKey = "gradient_uuid";
 const _unsplashEnabledKey = "unsplash_enabled";
 const _unsplashAuthorKey = "unsplash_author";
@@ -46,6 +47,8 @@ class SettingsService extends ChangeNotifier {
   bool get use24HourTimeFormat => _sharedPreferences.getBool(_use24HourTimeFormatKey) ?? true;
 
   bool get appHighlightAnimationEnabled => _sharedPreferences.getBool(_appHighlightAnimationEnabledKey) ?? true;
+
+  bool get closeOtherAppsBeforeLaunch => _sharedPreferences.getBool(_closeOtherAppsBeforeLaunchKey) ?? true;
 
   String? get gradientUuid => _sharedPreferences.getString(_gradientUuidKey);
 
@@ -89,6 +92,11 @@ class SettingsService extends ChangeNotifier {
 
   Future<void> setAppHighlightAnimationEnabled(bool value) async {
     await _sharedPreferences.setBool(_appHighlightAnimationEnabledKey, value);
+    notifyListeners();
+  }
+
+  Future<void> setCloseOtherAppsBeforeLaunch(bool value) async {
+    await _sharedPreferences.setBool(_closeOtherAppsBeforeLaunchKey, value);
     notifyListeners();
   }
 

@@ -113,13 +113,21 @@ class SettingsPanelPage extends StatelessWidget {
                 dense: true,
                 subtitle: Text("Share analytics data through Firebase Analytics."),
               ),
+              SwitchListTile(
+                contentPadding: EdgeInsets.symmetric(horizontal: 8),
+                value: settingsService.closeOtherAppsBeforeLaunch,
+                onChanged: (value) => settingsService.setCloseOtherAppsBeforeLaunch(value),
+                title: Text("Close other apps before launching"),
+                dense: true,
+                subtitle: Text("Stop background apps to free memory, then open the one you chose."),
+              ),
               Divider(),
               TextButton(
                 child: Row(
                   children: [
                     Icon(Icons.info_outline),
                     Container(width: 8),
-                    Text("About FLauncher", style: Theme.of(context).textTheme.bodyMedium),
+                    Text("About FLauncher Ami", style: Theme.of(context).textTheme.bodyMedium),
                   ],
                 ),
                 onPressed: () => showDialog(

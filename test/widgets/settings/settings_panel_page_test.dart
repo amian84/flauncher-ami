@@ -52,6 +52,7 @@ void main() {
     when(settingsService.analyticsEnabled).thenReturn(false);
     when(settingsService.use24HourTimeFormat).thenReturn(false);
     when(settingsService.appHighlightAnimationEnabled).thenReturn(true);
+    when(settingsService.closeOtherAppsBeforeLaunch).thenReturn(true);
 
     await _pumpWidgetWithProviders(tester, settingsService, appsService);
 
@@ -70,6 +71,7 @@ void main() {
     when(settingsService.analyticsEnabled).thenReturn(false);
     when(settingsService.use24HourTimeFormat).thenReturn(false);
     when(settingsService.appHighlightAnimationEnabled).thenReturn(true);
+    when(settingsService.closeOtherAppsBeforeLaunch).thenReturn(true);
 
     await _pumpWidgetWithProviders(tester, settingsService, appsService);
 
@@ -89,6 +91,7 @@ void main() {
     when(settingsService.analyticsEnabled).thenReturn(false);
     when(settingsService.use24HourTimeFormat).thenReturn(false);
     when(settingsService.appHighlightAnimationEnabled).thenReturn(true);
+    when(settingsService.closeOtherAppsBeforeLaunch).thenReturn(true);
 
     await _pumpWidgetWithProviders(tester, settingsService, appsService);
 
@@ -109,6 +112,7 @@ void main() {
     when(settingsService.analyticsEnabled).thenReturn(false);
     when(settingsService.use24HourTimeFormat).thenReturn(false);
     when(settingsService.appHighlightAnimationEnabled).thenReturn(true);
+    when(settingsService.closeOtherAppsBeforeLaunch).thenReturn(true);
 
     await _pumpWidgetWithProviders(tester, settingsService, appsService);
 
@@ -130,6 +134,7 @@ void main() {
     when(settingsService.analyticsEnabled).thenReturn(false);
     when(settingsService.use24HourTimeFormat).thenReturn(false);
     when(settingsService.appHighlightAnimationEnabled).thenReturn(true);
+    when(settingsService.closeOtherAppsBeforeLaunch).thenReturn(true);
 
     await _pumpWidgetWithProviders(tester, settingsService, appsService);
 
@@ -152,6 +157,7 @@ void main() {
     when(settingsService.analyticsEnabled).thenReturn(false);
     when(settingsService.use24HourTimeFormat).thenReturn(false);
     when(settingsService.appHighlightAnimationEnabled).thenReturn(true);
+    when(settingsService.closeOtherAppsBeforeLaunch).thenReturn(true);
 
     await _pumpWidgetWithProviders(tester, settingsService, appsService);
 
@@ -176,6 +182,7 @@ void main() {
     when(settingsService.analyticsEnabled).thenReturn(false);
     when(settingsService.use24HourTimeFormat).thenReturn(false);
     when(settingsService.appHighlightAnimationEnabled).thenReturn(true);
+    when(settingsService.closeOtherAppsBeforeLaunch).thenReturn(true);
 
     await _pumpWidgetWithProviders(tester, settingsService, appsService);
 
@@ -192,7 +199,7 @@ void main() {
     verify(settingsService.setAnalyticsEnabled(true));
   });
 
-  testWidgets("'About FLauncher' opens about dialog", (tester) async {
+  testWidgets("'About FLauncher Ami' opens about dialog", (tester) async {
     final settingsService = MockSettingsService();
     final appsService = MockAppsService();
     when(appsService.categoriesWithApps).thenReturn([]);
@@ -201,10 +208,12 @@ void main() {
     when(settingsService.analyticsEnabled).thenReturn(false);
     when(settingsService.use24HourTimeFormat).thenReturn(false);
     when(settingsService.appHighlightAnimationEnabled).thenReturn(true);
+    when(settingsService.closeOtherAppsBeforeLaunch).thenReturn(true);
     PackageInfoPlatform.instance = _MockPackageInfoPlatform();
 
     await _pumpWidgetWithProviders(tester, settingsService, appsService);
 
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);

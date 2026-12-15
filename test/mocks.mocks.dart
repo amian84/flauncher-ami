@@ -840,6 +840,11 @@ class MockSettingsService extends _i1.Mock implements _i12.SettingsService {
         returnValue: false,
       ) as bool);
   @override
+  bool get closeOtherAppsBeforeLaunch => (super.noSuchMethod(
+        Invocation.getter(#closeOtherAppsBeforeLaunch),
+        returnValue: true,
+      ) as bool);
+  @override
   bool get unsplashEnabled => (super.noSuchMethod(
         Invocation.getter(#unsplashEnabled),
         returnValue: false,
@@ -888,6 +893,15 @@ class MockSettingsService extends _i1.Mock implements _i12.SettingsService {
   _i10.Future<void> setAppHighlightAnimationEnabled(bool? value) => (super.noSuchMethod(
         Invocation.method(
           #setAppHighlightAnimationEnabled,
+          [value],
+        ),
+        returnValue: _i10.Future<void>.value(),
+        returnValueForMissingStub: _i10.Future<void>.value(),
+      ) as _i10.Future<void>);
+  @override
+  _i10.Future<void> setCloseOtherAppsBeforeLaunch(bool? value) => (super.noSuchMethod(
+        Invocation.method(
+          #setCloseOtherAppsBeforeLaunch,
           [value],
         ),
         returnValue: _i10.Future<void>.value(),

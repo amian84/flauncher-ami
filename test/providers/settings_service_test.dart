@@ -59,6 +59,19 @@ void main() {
     expect(sharedPreferences.getBool("analytics_enabled"), isTrue);
   });
 
+  test("setCloseOtherAppsBeforeLaunch", () async {
+    final sharedPreferences = await SharedPreferences.getInstance();
+    final firebaseCrashlytics = MockFirebaseCrashlytics();
+    final firebaseAnalytics = MockFirebaseAnalytics();
+    final firebaseRemoteConfig = MockFirebaseRemoteConfig();
+    final settingsService =
+        SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
+
+    await settingsService.setCloseOtherAppsBeforeLaunch(false);
+
+    expect(sharedPreferences.getBool("close_other_apps_before_launch"), isFalse);
+  });
+
   test("setUse24HourTimeFormat", () async {
     final sharedPreferences = await SharedPreferences.getInstance();
     final firebaseCrashlytics = MockFirebaseCrashlytics();
@@ -201,6 +214,37 @@ void main() {
       final crashReportsEnabled = settingsService.crashReportsEnabled;
 
       expect(crashReportsEnabled, isFalse);
+    });
+  });
+
+  group("getCloseOtherAppsBeforeLaunch", () {
+    test("without value from shared preferences", () async {
+      final sharedPreferences = await SharedPreferences.getInstance();
+      await sharedPreferences.clear();
+      final firebaseCrashlytics = MockFirebaseCrashlytics();
+      final firebaseAnalytics = MockFirebaseAnalytics();
+      final firebaseRemoteConfig = MockFirebaseRemoteConfig();
+      final settingsService =
+          SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
+
+      final closeOtherAppsBeforeLaunch = settingsService.closeOtherAppsBeforeLaunch;
+
+      expect(closeOtherAppsBeforeLaunch, isTrue);
+    });
+
+    test("with value from shared preferences", () async {
+      final sharedPreferences = await SharedPreferences.getInstance();
+      await sharedPreferences.clear();
+      final firebaseCrashlytics = MockFirebaseCrashlytics();
+      final firebaseAnalytics = MockFirebaseAnalytics();
+      final firebaseRemoteConfig = MockFirebaseRemoteConfig();
+      sharedPreferences.setBool("close_other_apps_before_launch", false);
+      final settingsService =
+          SettingsService(sharedPreferences, firebaseCrashlytics, firebaseAnalytics, firebaseRemoteConfig);
+
+      final closeOtherAppsBeforeLaunch = settingsService.closeOtherAppsBeforeLaunch;
+
+      expect(closeOtherAppsBeforeLaunch, isFalse);
     });
   });
 

@@ -38,7 +38,14 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Paint.enableDithering = true;
 
-  await Firebase.initializeApp();
+  await Firebase.initializeApp(
+    options: const FirebaseOptions(
+      apiKey: "placeholder",
+      appId: "1:1:android:0",
+      messagingSenderId: "1",
+      projectId: "flauncher-ami",
+    ),
+  );
   final firebaseCrashlytics = FirebaseCrashlytics.instance;
 
   FlutterError.onError = firebaseCrashlytics.recordFlutterError;

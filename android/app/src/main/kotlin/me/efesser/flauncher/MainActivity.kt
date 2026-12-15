@@ -18,6 +18,8 @@
 
 package me.efesser.flauncher
 
+import android.app.ActivityManager
+import android.content.Context
 import android.content.Intent
 import android.content.Intent.*
 import android.content.pm.*
@@ -28,6 +30,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.UserHandle
 import android.provider.Settings
+import android.util.Log
 import androidx.annotation.NonNull
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -38,8 +41,11 @@ import io.flutter.plugin.common.MethodChannel
 import java.io.ByteArrayOutputStream
 import java.io.Serializable
 
+private const val LOG_TAG = "FLauncherAmi"
 private const val METHOD_CHANNEL = "me.efesser.flauncher/method"
 private const val EVENT_CHANNEL = "me.efesser.flauncher/event"
+private const val FLUTTER_SHARED_PREFERENCES = "FlutterSharedPreferences"
+private const val CLOSE_OTHER_APPS_PREFERENCE = "flutter.close_other_apps_before_launch"
 
 class MainActivity : FlutterActivity() {
     val launcherAppsCallbacks = ArrayList<LauncherApps.Callback>()
@@ -153,10 +159,34 @@ class MainActivity : FlutterActivity() {
     private fun launchApp(packageName: String) = try {
         val intent = packageManager.getLeanbackLaunchIntentForPackage(packageName)
                 ?: packageManager.getLaunchIntentForPackage(packageName)
+        if (intent != null && closeOtherAppsBeforeLaunch()) {
+            try {
+                closeOtherBackgroundApps(packageName)
+            } catch (e: Exception) {
+                Log.w(LOG_TAG, "Could not close background apps", e)
+            }
+        }
         startActivity(intent)
         true
     } catch (e: Exception) {
         false
+    }
+
+    private fun closeOtherAppsBeforeLaunch(): Boolean {
+        val preferences = getSharedPreferences(FLUTTER_SHARED_PREFERENCES, Context.MODE_PRIVATE)
+        return preferences.getBoolean(CLOSE_OTHER_APPS_PREFERENCE, true)
+    }
+
+    private fun closeOtherBackgroundApps(targetPackage: String) {
+        val activityManager = getSystemService(ACTIVITY_SERVICE) as ActivityManager
+        val selfPackage = this.packageName
+        val installed = packageManager.getInstalledApplications(0)
+        for (applicationInfo in installed) {
+            val candidate = applicationInfo.packageName
+            if (BackgroundAppPolicy.shouldClose(candidate, selfPackage, targetPackage)) {
+                activityManager.killBackgroundProcesses(candidate)
+            }
+        }
     }
 
     private fun openSettings() = try {
